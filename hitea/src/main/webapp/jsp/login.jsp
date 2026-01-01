@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <title>企业员工管理系统 - 登录</title>
-<link rel="stylesheet" href="${pageContext.request.contextPath }/css/style.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath }/css/login.css">
 </head>
 <body>
     <div class="login-box">

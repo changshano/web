@@ -1,0 +1,421 @@
+/* 全局重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Microsoft Yahei", sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* 登录页面样式优化 */
+.login-box {
+    width: 380px;
+    padding: 40px 35px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* 添加装饰性背景元素 */
+.login-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #3498db, #2ecc71, #3498db);
+    background-size: 200% 100%;
+    animation: gradientFlow 3s ease infinite;
+}
+
+/* 添加背景装饰元素 */
+.login-box::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(52, 152, 219, 0.1) 0%, transparent 70%);
+    z-index: 1;
+}
+
+.login-box > * {
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.login-box h2 {
+    text-align: center;
+    margin-bottom: 35px;
+    color: #2c3e50;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.login-box h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #3498db, #2ecc71);
+    border-radius: 2px;
+}
+
+.login-item {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.login-item label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #5a6c7d;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+.login-item input {
+    width: 100%;
+    height: 44px;
+    padding: 0 15px;
+    border: 2px solid rgba(225, 232, 237, 0.8);
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #2c3e50;
+    backdrop-filter: blur(5px);
+}
+
+.login-item input:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    transform: translateY(-1px);
+    background-color: white;
+}
+
+.login-item input::placeholder {
+    color: #a0aec0;
+    font-size: 13px;
+}
+
+.login-item:focus-within label {
+    color: #3498db;
+}
+
+.login-btn {
+    width: 100%;
+    height: 46px;
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.login-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: 0.5s;
+    z-index: -1;
+}
+
+.login-btn:hover::before {
+    left: 100%;
+}
+
+.login-btn:hover {
+    background: linear-gradient(135deg, #2980b9 0%, #2573a7 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.3);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(52, 152, 219, 0.2);
+}
+
+.msg {
+    text-align: center;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    color: #c53030;
+    background: linear-gradient(135deg, #fed7d7 0%, #feb2b2 100%);
+    border: 1px solid #fc8181;
+    font-size: 13px;
+    font-weight: 500;
+    animation: slideDown 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 模态框样式优化 */
+.modal-content {
+    width: 320px;
+    background: linear-gradient(135deg, #fff 0%, #f9f9f9 100%);
+    margin: 200px auto;
+    border-radius: 12px;
+    text-align: center;
+    padding: 40px 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    animation: modalAppear 0.3s ease;
+    border-top: 4px solid #e74c3c;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.modal-content p {
+    font-size: 16px;
+    color: #2d3748;
+    margin-bottom: 25px;
+    line-height: 1.5;
+    padding: 0 10px;
+}
+
+.modal-content button {
+    width: 100px;
+    height: 40px;
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 8px rgba(52, 152, 219, 0.2);
+}
+
+.modal-content button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 12px rgba(52, 152, 219, 0.25);
+}
+
+/* 其他页面保持不变，但需要调整容器样式以适应新布局 */
+.container {
+    width: 600px;
+    margin: 50px auto;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+.container h3 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+}
+
+/* 表格样式 */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+.table th, .table td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+.table th {
+    background-color: #f8f9fa;
+    color: #2c3e50;
+}
+
+.table tr:hover {
+    background-color: #f5f5f5;
+}
+
+/* 按钮样式 */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-primary {
+    background-color: #3498db;
+    color: #fff;
+    margin-left: 140px;
+}
+
+.btn-danger {
+    background-color: #e74c3c;
+    color: #fff;
+}
+
+.btn-success {
+    background-color: #2ecc71;
+    color: #fff;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+/* 表单样式 */
+.form-item {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.form-item label {
+    width: 120px;
+    text-align: right;
+    margin-right: 20px;
+    font-size: 14px;
+    color: #333;
+}
+
+.form-item input, .form-item select {
+    width: 300px;
+    height: 38px;
+    padding: 0 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.form-submit {
+    margin-left: 120px;
+}
+
+.form-item select.input {
+    height: 38px;
+}
+
+/* 导入导出区域 */
+.import-export {
+    margin: 20px 0;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+}
+
+/* 顶部导航优化：确保弹性布局生效 */
+.header {
+    width: 100%;
+    height: 60px;
+    background-color: #2c3e50;
+    line-height: 60px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+.header ul {
+    margin: 0;
+    padding: 0;
+}
+
+.header ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.header ul li a:hover {
+    color: #3498db;
+}
+
+.header ul li {
+    list-style: none;
+}
+
+.permission-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 9999;
+}
+
+.input {
+    flex: 1;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.input[readonly] {
+    background-color: #f5f5f5;
+    color: #666;
+    cursor: not-allowed;
+}
