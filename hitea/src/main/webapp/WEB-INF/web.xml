@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+    xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+    id="WebApp_ID" version="4.0">
+
+    <!-- 欢迎页配置 -->
+    <welcome-file-list>
+        <welcome-file>login.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- 登录Servlet -->
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>controller.LoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/login</url-pattern>
+    </servlet-mapping>
+
+    <!-- 注册Servlet -->
+    <servlet>
+        <servlet-name>RegisterServlet</servlet-name>
+        <servlet-class>controller.RegisterServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>RegisterServlet</servlet-name>
+        <url-pattern>/register</url-pattern>
+    </servlet-mapping>
+
+    <!-- 员工状态修改Servlet -->
+    <servlet>
+        <servlet-name>EmpStatusServlet</servlet-name>
+        <servlet-class>controller.EmpStatusServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>EmpStatusServlet</servlet-name>
+        <url-pattern>/updateEmpStatus</url-pattern>
+    </servlet-mapping>
+
+    <!-- 导出Servlet -->
+    <servlet>
+        <servlet-name>ExportEmpServlet</servlet-name>
+        <servlet-class>controller.ExportEmpServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ExportEmpServlet</servlet-name>
+        <url-pattern>/exportEmp</url-pattern>
+    </servlet-mapping>
+
+    <!-- 导入Servlet -->
+	<servlet>
+	    <servlet-name>ImportEmpServlet</servlet-name>
+	    <servlet-class>controller.ImportEmpServlet</servlet-class>
+	    <multipart-config>
+	        <max-file-size>10485760</max-file-size> <!-- 10MB -->
+	        <max-request-size>10485760</max-request-size>
+	        <file-size-threshold>0</file-size-threshold>
+	    </multipart-config>
+	</servlet>
+	<servlet-mapping>
+	    <servlet-name>ImportEmpServlet</servlet-name>
+	    <url-pattern>/importEmp</url-pattern>
+	</servlet-mapping>
+
+</web-app>
